@@ -21,7 +21,7 @@ The goal of this refactor was to transform a tutorial-based project into a more 
 
 ## 🚀 Live Demo
 
-[View Project](#)  
+[View Project](https://landing-book-website.netlify.app/)  
 
 ---
 
