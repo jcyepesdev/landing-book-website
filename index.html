@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>E-Book</title>
+
+   <!-- favicon -->
+   <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+   <!-- CDN remixicons -->
+   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+   <!-- swiper -->
+   <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+   <!-- custom css -->
+   <link rel="stylesheet" href="assets/css/styles.css">
+
+</head>
+
+<body>
+   <!--=============== HEADER ===============-->
+   <header class="header" id="header">
+      <nav class="nav container" aria-label="Navegación principal">
+
+         <!-- Logo -->
+         <a href="#" class="nav__logo" aria-label="Tienda de E-Books">
+            <i class="ri-book-3-line" aria-hidden="true"></i>
+            <span class="nav__logo-text">E-Book</span>
+         </a>
+
+         <!-- Navigation block -->
+         <div class="nav__menu" id="nav-menu">
+
+            <!-- Navigation menu -->
+            <ul class="nav__list">
+               <li class="nav__item">
+                  <a href="#home" class="nav__link active-link" aria-current="page">
+                     <i class="ri-home-line" aria-hidden="true"></i>
+                     <span>Inicio</span>
+                  </a>
+               </li>
+               <li class="nav__item">
+                  <a href="#featured" class="nav__link">
+                     <i class="ri-book-3-line" aria-hidden="true"></i>
+                     <span>Destacados</span>
+                  </a>
+               </li>
+               <li class="nav__item">
+                  <a href="#discount" class="nav__link">
+                     <i class="ri-price-tag-3-line" aria-hidden="true"></i>
+                     <span>Ofertas</span>
+                  </a>
+               </li>
+               <li class="nav__item">
+                  <a href="#new-books" class="nav__link">
+                     <i class="ri-bookmark-line" aria-hidden="true"></i>
+                     <span>Nuevos Lanzamientos</span>
+                  </a>
+               </li>
+               <li class="nav__item">
+                  <a href="#testimonials" class="nav__link">
+                     <i class="ri-message-3-line" aria-hidden="true"></i>
+                     <span>Opiniones</span>
+                  </a>
+               </li>
+            </ul>
+
+            <!-- Close button -->
+            <button type="button" class="nav__button nav__close" id="nav-close" aria-label="Cerrar menú">
+               <i class="ri-close-large-line" aria-hidden="true"></i>
+            </button>
+
+         </div>
+
+         <!-- Call to action buttons -->
+         <div class="nav__cta">
+            <!-- Search button -->
+            <button type="button" class="nav__button nav__search" id="search-button" aria-label="Abrir búsqueda">
+               <i class="ri-search-line" aria-hidden="true"></i>
+            </button>
+
+            <!-- Login button -->
+            <button type="button" class="nav__button nav__login" id="login-button"
+               aria-label="Abrir formulario de inicio de sesión">
+               <i class="ri-user-line" aria-hidden="true"></i>
+            </button>
+
+            <!-- Theme toggle -->
+            <button type="button" class="nav__button nav__theme" id="theme-button"
+               aria-label="Cambiar tema oscuro/claro">
+               <i class="ri-moon-line" aria-hidden="true"></i>
+            </button>
+
+            <!-- Menu toggle (Mobile) -->
+            <button type="button" class="nav__button nav__toggle" id="nav-toggle" aria-label="Abrir menú">
+               <i class="ri-menu-line" aria-hidden="true"></i>
+            </button>
+         </div>
+
+      </nav>
+   </header>
+
+   <!-- Search -->
+   <div class="search" id="search-content" role="dialog" aria-modal="true" aria-hidden="true"
+      aria-label="Búsqueda de libros">
+      <div class="search__box">
+         <form action="" class="search__form">
+            <i class="ri-search-line search__icon" aria-hidden="true"></i>
+            <input type="search" placeholder="¿Qué libro quieres leer hoy?" class="search__input"
+               aria-label="Campo de búsqueda de libros">
+         </form>
+
+         <button class="search__close" id="search-close" aria-label="Cerrar búsqueda">
+            <i class="ri-close-line" aria-hidden="false"></i>
+         </button>
+      </div>
+   </div>
+
+   <!-- Login -->
+   <div class="login" id="login-content" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Iniciar sesión">
+      <div class="login__box">
+         <h2 class="login__title">Iniciar sesión</h2>
+
+         <form action="" class="login__form">
+            <div class="login__group">
+               <label for="login-email" class="login__label">Correo electrónico</label>
+               <input type="email" id="login-email" class="login__input" placeholder="tuemail@ejemplo.com" required>
+            </div>
+
+            <div class="login__group">
+               <label for="login-password" class="login__label">Contraseña</label>
+               <input type="password" id="login-password" class="login__input" placeholder="********" required>
+            </div>
+
+            <button type="submit" class="login__button">Entrar</button>
+         </form>
+
+         <p class="login__text">¿No tienes cuenta? <a href="#" class="login__link">Regístrate</a></p>
+
+         <a href="#" class="login__forgot">¿Olvidaste tu contraseña?</a>
+
+         <button class="login__close" id="login-close" aria-label="Cerrar login">
+            <i class="ri-close-line"></i>
+         </button>
+      </div>
+   </div>
+
+   <!--=============== MAIN ===============-->
+   <main class="main">
+      <!--=============== HOME ===============-->
+      <section class="home section" id="home" aria-labelledby="home-title">
+         <div class="home__container container grid">
+            <div class="home__data">
+               <h1 class="home__title">
+                  Descubre & <br> Disfruta los Mejores E-Books
+               </h1>
+
+               <p class="home__description">Encuentra los libros digitales más leídos en Colombia y el mundo. Explora
+                  cientos de títulos en todas las categorías, aprovecha descuentos de hasta el 50% y comienza a leer al
+                  instante desde tu celular, tablet o computador.</p>
+
+               <!-- Main CTA -->
+               <a href="#" class="button" aria-label="Explorar catálogo de libros">Explorar Ahora</a>
+            </div>
+
+            <!-- Image carousel -->
+            <div class="home__images">
+               <div class="home__swiper swiper" role="region" aria-label="Carrusel de portadas de libros">
+                  <div class="swiper-wrapper">
+                     <article class="swiper-slide home__article">
+                        <figure>
+                           <img src="./assets/img/home-book-1.png" alt="Portada del libro 'Diana & Jack'"
+                              class="home__image">
+                           <figcaption>Diana & Jack</figcaption>
+                        </figure>
+                     </article>
+
+                     <article class="swiper-slide home__article">
+                        <figure>
+                           <img src="./assets/img/home-book-2.png" alt="Portada del libro 'Christmas has come'"
+                              class="home__image">
+                           <figcaption>Christmas has come</figcaption>
+                        </figure>
+                     </article>
+
+                     <article class="swiper-slide home__article">
+                        <figure>
+                           <img src="./assets/img/home-book-3.png" alt="Portada del libro 'Love the cater'"
+                              class="home__image">
+                           <figcaption>Love the cater</figcaption>
+                        </figure>
+                     </article>
+
+                     <article class="swiper-slide home__article">
+                        <figure>
+                           <img src="./assets/img/home-book-4.png"
+                              alt="Portada del libro 'The adventures of the warrior'" class="home__image">
+                           <figcaption>The adventures of the warrior</figcaption>
+                        </figure>
+                     </article>
+
+                  </div>
+               </div>
+            </div>
+
+         </div>
+      </section>
+
+      <!--=============== SERVICES ===============-->
+      <section class="services" aria-labelledby="services-title">
+         <h2 id="services-title" class="section__title">Nuestros Servicios</h2>
+         <div class="services__container container grid">
+
+            <article class="services__card" aria-label="Servicio de envío gratis">
+               <i class="ri-truck-line" aria-hidden="true"></i>
+               <h3 class="services__title">Envío Gratis</h3>
+               <p class="services__description">Envío gratis en compras superiores a $100 en todo el país.</p>
+            </article>
+
+            <article class="services__card" aria-label="Servicio de pago seguro">
+               <i class="ri-lock-2-line" aria-hidden="true"></i>
+               <h3 class="services__title">Pago Seguro</h3>
+               <p class="services__description">Tus transacciones están protegidas con encriptación avanzada.</p>
+            </article>
+
+            <article class="services__card" aria-label="Servicio de soporte 24/7">
+               <i class="ri-customer-service-2-line" aria-hidden="true"></i>
+               <h3 class="services__title">Soporte 24/7</h3>
+               <p class="services__description">Nuestro equipo está disponible las 24 horas, todos los días.</p>
+            </article>
+
+         </div>
+      </section>
+
+      <!--=============== FEATURED ===============-->
+      <section class="featured section" id="featured" aria-labelledby="featured-title">
+         <div class="featured__container container">
+
+            <!-- Section Header -->
+            <header class="section__header">
+               <h2 id="featured-title" class="section__title">
+                  Lo Más Leído
+               </h2>
+            </header>
+
+            <!-- Accessible Carousel Region -->
+            <div class="featured__swiper swiper" role="region" aria-label="Carrusel de libros más leídos">
+
+               <ul class="featured__list swiper-wrapper">
+                  <!-- Slide -->
+                  <li class="swiper-slide">
+                     <article class="featured__card">
+                        <figure class="featured__figure">
+                           <img src="assets/img/book-1.png"
+                              alt="Portada del libro The Lord Of The Kings de Sarah Geston" class="featured__img"
+                              loading="lazy">
+                        </figure>
+
+                        <header class="featured__content">
+                           <h3 class="featured__title">The Lord Of The Kings</h3>
+                           <p class="featured__prices">
+                              <span class="featured__discount">$59.999</span>
+                              <del class="featured__price">$99.999</del>
+                           </p>
+                        </header>
+
+                        <button type="button" class="button featured__button"
+                           aria-label="Agregar The Lord Of The Kings al carrito">
+                           Agregar al Carrito
+                        </button>
+
+                        <div class="featured__actions">
+                           <button type="button" aria-label="Buscar más información sobre The Lord Of The Kings">
+                              <i class="ri-search-line" aria-hidden="true"></i>
+                           </button>
+                           <button type="button" aria-label="Agregar The Lord Of The Kings a favoritos">
+                              <i class="ri-heart-3-line" aria-hidden="true"></i>
+                           </button>
+                           <button type="button" aria-label="Vista rápida de The Lord Of The Kings">
+                              <i class="ri-eye-line" aria-hidden="true"></i>
+                           </button>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide">
+                     <article class="featured__card">
+                        <figure class="featured__figure">
+                           <img src="assets/img/book-2.png" alt="Portada del libro Simple & Minimalist"
+                              class="featured__img" loading="lazy">
+                        </figure>
+                        <header class="featured__content">
+                           <h3 class="featured__title">Simple & Minimalist</h3>
+                           <p class="featured__prices">
+                              <span class="featured__discount">$19.999</span>
+                              <del class="featured__price">$29.999</del>
+                           </p>
+                        </header>
+                        <button type="button" class="button featured__button"
+                           aria-label="Agregar Simple & Minimalist al carrito">
+                           Agregar al Carrito
+                        </button>
+                        <div class="featured__actions">
+                           <button type="button" aria-label="Buscar más información sobre Simple & Minimalist">
+                              <i class="ri-search-line" aria-hidden="true"></i>
+                           </button>
+                           <button type="button" aria-label="Agregar Simple & Minimalist a favoritos">
+                              <i class="ri-heart-3-line" aria-hidden="true"></i>
+                           </button>
+                           <button type="button" aria-label="Vista rápida de Simple & Minimalist">
+                              <i class="ri-eye-line" aria-hidden="true"></i>
+                           </button>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide">
+                     <article class="featured__card">
+                        <figure class="featured__figure">
+                           <img src="assets/img/book-3.png" alt="Portada del libro Muted Color Poster Template"
+                              class="featured__img" loading="lazy">
+                        </figure>
+                        <header class="featured__content">
+                           <h3 class="featured__title">Muted Color Poster Template</h3>
+                           <p class="featured__prices">
+                              <span class="featured__discount">$14.999</span>
+                              <del class="featured__price">$18.999</del>
+                           </p>
+                        </header>
+                        <button type="button" class="button featured__button"
+                           aria-label="Agregar Muted Color Poster Template al carrito">
+                           Agregar al Carrito
+                        </button>
+                        <div class="featured__actions">
+                           <button type="button" aria-label="Buscar más información sobre Muted Color Poster Template">
+                              <i class="ri-search-line" aria-hidden="true"></i>
+                           </button>
+                           <button type="button" aria-label="Agregar Muted Color Poster Template a favoritos">
+                              <i class="ri-heart-3-line" aria-hidden="true"></i>
+                           </button>
+                           <button type="button" aria-label="Vista rápida de Muted Color Poster Template">
+                              <i class="ri-eye-line" aria-hidden="true"></i>
+                           </button>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide">
+                     <article class="featured__card">
+                        <figure class="featured__figure">
+                           <img src="assets/img/book-4.png" alt="Portada del libro Pouring Dreams" class="featured__img"
+                              loading="lazy">
+                        </figure>
+                        <header class="featured__content">
+                           <h3 class="featured__title">Pouring Dreams</h3>
+                           <p class="featured__prices">
+                              <span class="featured__discount">$10.999</span>
+                              <del class="featured__price">$15.999</del>
+                           </p>
+                        </header>
+                        <button type="button" class="button featured__button"
+                           aria-label="Agregar Pouring Dreams al carrito">Agregar al Carrito</button>
+                        <div class="featured__actions">
+                           <button type="button" aria-label="Buscar más información sobre Pouring Dreams"><i
+                                 class="ri-search-line" aria-hidden="true"></i></button>
+                           <button type="button" aria-label="Agregar Pouring Dreams a favoritos"><i
+                                 class="ri-heart-3-line" aria-hidden="true"></i></button>
+                           <button type="button" aria-label="Vista rápida de Pouring Dreams"><i class="ri-eye-line"
+                                 aria-hidden="true"></i></button>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide">
+                     <article class="featured__card">
+                        <figure class="featured__figure">
+                           <img src="assets/img/book-5.png" alt="Portada del libro Customize Your Autumn Clothes"
+                              class="featured__img" loading="lazy">
+                        </figure>
+                        <header class="featured__content">
+                           <h3 class="featured__title">Customize Your Autumn Clothes</h3>
+                           <p class="featured__prices">
+                              <span class="featured__discount">$39.999</span>
+                              <del class="featured__price">$45.999</del>
+                           </p>
+                        </header>
+                        <button type="button" class="button featured__button"
+                           aria-label="Agregar Customize Your Autumn Clothes al carrito">Agregar al Carrito</button>
+                        <div class="featured__actions">
+                           <button type="button"
+                              aria-label="Buscar más información sobre Customize Your Autumn Clothes"><i
+                                 class="ri-search-line" aria-hidden="true"></i></button>
+                           <button type="button" aria-label="Agregar Customize Your Autumn Clothes a favoritos"><i
+                                 class="ri-heart-3-line" aria-hidden="true"></i></button>
+                           <button type="button" aria-label="Vista rápida de Customize Your Autumn Clothes"><i
+                                 class="ri-eye-line" aria-hidden="true"></i></button>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide">
+                     <article class="featured__card">
+                        <figure class="featured__figure">
+                           <img src="assets/img/book-6.png" alt="Portada del libro Designed For Work"
+                              class="featured__img" loading="lazy">
+                        </figure>
+                        <header class="featured__content">
+                           <h3 class="featured__title">Designed For Work</h3>
+                           <p class="featured__prices">
+                              <span class="featured__discount">$25.999</span>
+                              <del class="featured__price">$30.999</del>
+                           </p>
+                        </header>
+                        <button type="button" class="button featured__button"
+                           aria-label="Agregar Designed For Work al carrito">Agregar al Carrito</button>
+                        <div class="featured__actions">
+                           <button type="button" aria-label="Buscar más información sobre Designed For Work"><i
+                                 class="ri-search-line" aria-hidden="true"></i></button>
+                           <button type="button" aria-label="Agregar Designed For Work a favoritos"><i
+                                 class="ri-heart-3-line" aria-hidden="true"></i></button>
+                           <button type="button" aria-label="Vista rápida de Designed For Work"><i class="ri-eye-line"
+                                 aria-hidden="true"></i></button>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide">
+                     <article class="featured__card">
+                        <figure class="featured__figure">
+                           <img src="assets/img/book-7.png" alt="Portada del libro Plant Tree For The Future"
+                              class="featured__img" loading="lazy">
+                        </figure>
+                        <header class="featured__content">
+                           <h3 class="featured__title">Plant Tree For The Future</h3>
+                           <p class="featured__prices">
+                              <span class="featured__discount">$39.999</span>
+                              <del class="featured__price">$49.999</del>
+                           </p>
+                        </header>
+                        <button type="button" class="button featured__button"
+                           aria-label="Agregar Plant Tree For The Future al carrito">Agregar al Carrito</button>
+                        <div class="featured__actions">
+                           <button type="button" aria-label="Buscar más información sobre Plant Tree For The Future"><i
+                                 class="ri-search-line" aria-hidden="true"></i></button>
+                           <button type="button" aria-label="Agregar Plant Tree For The Future a favoritos"><i
+                                 class="ri-heart-3-line" aria-hidden="true"></i></button>
+                           <button type="button" aria-label="Vista rápida de Plant Tree For The Future"><i
+                                 class="ri-eye-line" aria-hidden="true"></i></button>
+                        </div>
+                     </article>
+                  </li>
+                  <<!-- Slide -->
+                     <li class="swiper-slide">
+                        <article class="featured__card">
+                           <figure class="featured__figure">
+                              <img src="assets/img/book-8.png" alt="Portada del libro Modern Abstract"
+                                 class="featured__img" loading="lazy">
+                           </figure>
+                           <header class="featured__content">
+                              <h3 class="featured__title">Modern Abstract</h3>
+                              <p class="featured__prices">
+                                 <span class="featured__discount">$21.999</span>
+                                 <del class="featured__price">$41.999</del>
+                              </p>
+                           </header>
+                           <button type="button" class="button featured__button"
+                              aria-label="Agregar Modern Abstract al carrito">Agregar al Carrito</button>
+                           <div class="featured__actions">
+                              <button type="button" aria-label="Buscar más información sobre Modern Abstract"><i
+                                    class="ri-search-line" aria-hidden="true"></i></button>
+                              <button type="button" aria-label="Agregar Modern Abstract a favoritos"><i
+                                    class="ri-heart-3-line" aria-hidden="true"></i></button>
+                              <button type="button" aria-label="Vista rápida de Modern Abstract"><i class="ri-eye-line"
+                                    aria-hidden="true"></i></button>
+                           </div>
+                        </article>
+                     </li>
+                     <!-- Slide -->
+                     <li class="swiper-slide">
+                        <article class="featured__card">
+                           <figure class="featured__figure">
+                              <img src="assets/img/book-9.png" alt="Portada del libro Bird Park" class="featured__img"
+                                 loading="lazy">
+                           </figure>
+                           <header class="featured__content">
+                              <h3 class="featured__title">Bird Park</h3>
+                              <p class="featured__prices">
+                                 <span class="featured__discount">$69.999</span>
+                                 <del class="featured__price">$79.999</del>
+                              </p>
+                           </header>
+                           <button type="button" class="button featured__button"
+                              aria-label="Agregar Bird Park al carrito">Agregar al Carrito</button>
+                           <div class="featured__actions">
+                              <button type="button" aria-label="Buscar más información sobre Bird Park"><i
+                                    class="ri-search-line" aria-hidden="true"></i></button>
+                              <button type="button" aria-label="Agregar Bird Park a favoritos"><i
+                                    class="ri-heart-3-line" aria-hidden="true"></i></button>
+                              <button type="button" aria-label="Vista rápida de Bird Park"><i class="ri-eye-line"
+                                    aria-hidden="true"></i></button>
+                           </div>
+                        </article>
+                     </li>
+                     <!-- Slide -->
+                     <li class="swiper-slide">
+                        <article class="featured__card">
+                           <figure class="featured__figure">
+                              <img src="assets/img/book-10.png" alt="Portada del libro Memories of the Sword"
+                                 class="featured__img" loading="lazy">
+                           </figure>
+                           <header class="featured__content">
+                              <h3 class="featured__title">Memories of the Sword</h3>
+                              <p class="featured__prices">
+                                 <span class="featured__discount">$59.999</span>
+                                 <del class="featured__price">$99.999</del>
+                              </p>
+                           </header>
+                           <button type="button" class="button featured__button"
+                              aria-label="Agregar Memories of the Sword al carrito">Agregar al Carrito</button>
+                           <div class="featured__actions">
+                              <button type="button" aria-label="Buscar más información sobre Memories of the Sword"><i
+                                    class="ri-search-line" aria-hidden="true"></i></button>
+                              <button type="button" aria-label="Agregar Memories of the Sword a favoritos"><i
+                                    class="ri-heart-3-line" aria-hidden="true"></i></button>
+                              <button type="button" aria-label="Vista rápida de Memories of the Sword"><i
+                                    class="ri-eye-line" aria-hidden="true"></i></button>
+                           </div>
+                        </article>
+                     </li>
+               </ul>
+
+               <div class="swiper-button-prev">
+                  <i class="ri-arrow-left-s-line"></i>
+               </div>
+               <div class="swiper-button-next">
+                  <i class="ri-arrow-right-s-line"></i>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!--=============== DISCOUNT ===============-->
+      <section class="discount section" id="discount" aria-labelledby="discount-title">
+         <div class="discount__container container grid">
+
+            <!-- Content -->
+            <div class="discount__content">
+               <header class="discount__header">
+                  <h2 id="discount-title" class="discount__title section__title">
+                     Hasta 50% OFF en Libros Seleccionados
+                  </h2>
+               </header>
+
+               <p class="discount__description">
+                  Aprovecha nuestras promociones especiales. Compra tus libros favoritos con grandes descuentos y ahorra
+                  mientras disfrutas de tus historias preferidas.
+               </p>
+
+               <a href="#" class="button discount__cta"
+                  aria-label="Comprar libros con hasta 50 por ciento de descuento">
+                  Comprar Ahora
+               </a>
+            </div>
+
+            <!-- Decorative Images -->
+            <div class="discount__media">
+               <img src="assets/img/discount-book-1.png" alt="Portada de libro en promoción"
+                  class="discount__image discount__image--primary" loading="lazy" decoding="async">
+               <img src="assets/img/discount-book-2.png" alt="Libro adicional incluido en la oferta especial"
+                  class="discount__image discount__image--secondary" loading="lazy" decoding="async">
+            </div>
+
+         </div>
+      </section>
+
+      <!--=============== NEW BOOKS ===============-->
+      <section class="new-books section" id="new-books" aria-labelledby="new-books-title">
+         <header class="section__header">
+            <h2 id="new-books-title" class="section__title">Nuevos Lanzamientos</h2>
+         </header>
+
+         <div class="new-books__container container">
+            <!-- Swiper -->
+            <div class="swiper new-books__slider new-books__slider-1" aria-roledescription="carousel"
+               aria-label="Carrusel de nuevos lanzamientos">
+               <ul class="swiper-wrapper new-books__list">
+                  <!-- Slide -->
+                  <li class="swiper-slide new-books__item">
+                     <article class="book-card">
+                        <figure class="book-card__figure">
+                           <img src="assets/img/book-1.png" alt="Portada del libro Nuevo Libro" class="book-card__image"
+                              loading="lazy" decoding="async">
+                        </figure>
+
+                        <div class="book-card__content">
+                           <h3 class="book-card__title">Nuevo Libro</h3>
+
+                           <p class="book-card__pricing">
+                              <ins class="book-card__price book-card__price--current">$7.999</ins>
+                              <del class="book-card__price book-card__price--old">$14.999</del>
+                           </p>
+
+                           <p class="book-card__rating" aria-label="Calificación: 4.5 de 5 estrellas"><i
+                                 class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i></p>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide new-books__item">
+                     <article class="book-card">
+                        <figure class="book-card__figure">
+                           <img src="assets/img/book-2.png" alt="Portada del libro Nuevo Libro" class="book-card__image"
+                              loading="lazy" decoding="async">
+                        </figure>
+
+                        <div class="book-card__content">
+                           <h3 class="book-card__title">Nuevo Libro</h3>
+
+                           <p class="book-card__pricing">
+                              <ins class="book-card__price book-card__price--current">$7.999</ins>
+                              <del class="book-card__price book-card__price--old">$14.999</del>
+                           </p>
+
+                           <p class="book-card__rating" aria-label="Calificación: 4.5 de 5 estrellas"><i
+                                 class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i></p>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide new-books__item">
+                     <article class="book-card">
+                        <figure class="book-card__figure">
+                           <img src="assets/img/book-3.png" alt="Portada del libro Nuevo Libro" class="book-card__image"
+                              loading="lazy" decoding="async">
+                        </figure>
+
+                        <div class="book-card__content">
+                           <h3 class="book-card__title">Nuevo Libro</h3>
+
+                           <p class="book-card__pricing">
+                              <ins class="book-card__price book-card__price--current">$7.999</ins>
+                              <del class="book-card__price book-card__price--old">$14.999</del>
+                           </p>
+
+                           <p class="book-card__rating" aria-label="Calificación: 4.5 de 5 estrellas"><i
+                                 class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i></p>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide new-books__item">
+                     <article class="book-card">
+                        <figure class="book-card__figure">
+                           <img src="assets/img/book-4.png" alt="Portada del libro Nuevo Libro" class="book-card__image"
+                              loading="lazy" decoding="async">
+                        </figure>
+
+                        <div class="book-card__content">
+                           <h3 class="book-card__title">Nuevo Libro</h3>
+
+                           <p class="book-card__pricing">
+                              <ins class="book-card__price book-card__price--current">$7.999</ins>
+                              <del class="book-card__price book-card__price--old">$14.999</del>
+                           </p>
+
+                           <p class="book-card__rating" aria-label="Calificación: 4.5 de 5 estrellas"><i
+                                 class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i></p>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide new-books__item">
+                     <article class="book-card">
+                        <figure class="book-card__figure">
+                           <img src="assets/img/book-5.png" alt="Portada del libro Nuevo Libro" class="book-card__image"
+                              loading="lazy" decoding="async">
+                        </figure>
+
+                        <div class="book-card__content">
+                           <h3 class="book-card__title">Nuevo Libro</h3>
+
+                           <p class="book-card__pricing">
+                              <ins class="book-card__price book-card__price--current">$7.999</ins>
+                              <del class="book-card__price book-card__price--old">$14.999</del>
+                           </p>
+
+                           <p class="book-card__rating" aria-label="Calificación: 4.5 de 5 estrellas"><i
+                                 class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i></p>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide new-books__item">
+                     <article class="book-card">
+                        <figure class="book-card__figure">
+                           <img src="assets/img/book-6.png" alt="Portada del libro Nuevo Libro" class="book-card__image"
+                              loading="lazy" decoding="async">
+                        </figure>
+
+                        <div class="book-card__content">
+                           <h3 class="book-card__title">Nuevo Libro</h3>
+
+                           <p class="book-card__pricing">
+                              <ins class="book-card__price book-card__price--current">$7.999</ins>
+                              <del class="book-card__price book-card__price--old">$14.999</del>
+                           </p>
+
+                           <p class="book-card__rating" aria-label="Calificación: 4.5 de 5 estrellas"><i
+                                 class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i></p>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide new-books__item">
+                     <article class="book-card">
+                        <figure class="book-card__figure">
+                           <img src="assets/img/book-7.png" alt="Portada del libro Nuevo Libro" class="book-card__image"
+                              loading="lazy" decoding="async">
+                        </figure>
+
+                        <div class="book-card__content">
+                           <h3 class="book-card__title">Nuevo Libro</h3>
+
+                           <p class="book-card__pricing">
+                              <ins class="book-card__price book-card__price--current">$7.999</ins>
+                              <del class="book-card__price book-card__price--old">$14.999</del>
+                           </p>
+
+                           <p class="book-card__rating" aria-label="Calificación: 4.5 de 5 estrellas"><i
+                                 class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i></p>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide new-books__item">
+                     <article class="book-card">
+                        <figure class="book-card__figure">
+                           <img src="assets/img/book-8.png" alt="Portada del libro Nuevo Libro" class="book-card__image"
+                              loading="lazy" decoding="async">
+                        </figure>
+
+                        <div class="book-card__content">
+                           <h3 class="book-card__title">Nuevo Libro</h3>
+
+                           <p class="book-card__pricing">
+                              <ins class="book-card__price book-card__price--current">$7.999</ins>
+                              <del class="book-card__price book-card__price--old">$14.999</del>
+                           </p>
+
+                           <p class="book-card__rating" aria-label="Calificación: 4.5 de 5 estrellas"><i
+                                 class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i></p>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide new-books__item">
+                     <article class="book-card">
+                        <figure class="book-card__figure">
+                           <img src="assets/img/book-9.png" alt="Portada del libro Nuevo Libro" class="book-card__image"
+                              loading="lazy" decoding="async">
+                        </figure>
+
+                        <div class="book-card__content">
+                           <h3 class="book-card__title">Nuevo Libro</h3>
+
+                           <p class="book-card__pricing">
+                              <ins class="book-card__price book-card__price--current">$7.999</ins>
+                              <del class="book-card__price book-card__price--old">$14.999</del>
+                           </p>
+
+                           <p class="book-card__rating" aria-label="Calificación: 4.5 de 5 estrellas"><i
+                                 class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i></p>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide new-books__item">
+                     <article class="book-card">
+                        <figure class="book-card__figure">
+                           <img src="assets/img/book-10.png" alt="Portada del libro Nuevo Libro"
+                              class="book-card__image" loading="lazy" decoding="async">
+                        </figure>
+
+                        <div class="book-card__content">
+                           <h3 class="book-card__title">Nuevo Libro</h3>
+
+                           <p class="book-card__pricing">
+                              <ins class="book-card__price book-card__price--current">$7.999</ins>
+                              <del class="book-card__price book-card__price--old">$14.999</del>
+                           </p>
+
+                           <p class="book-card__rating" aria-label="Calificación: 4.5 de 5 estrellas"><i
+                                 class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i></p>
+                        </div>
+                     </article>
+                  </li>
+               </ul>
+            </div>
+
+            <!-- Swiper -->
+            <div class="swiper new-books__slider" aria-roledescription="carousel"
+               aria-label="Carrusel de nuevos lanzamientos">
+               <ul class="swiper-wrapper new-books__list">
+                  <!-- Slide -->
+                  <li class="swiper-slide new-books__item">
+                     <article class="book-card">
+                        <figure class="book-card__figure">
+                           <img src="assets/img/book-6.png" alt="Portada del libro Nuevo Libro" class="book-card__image"
+                              loading="lazy" decoding="async">
+                        </figure>
+
+                        <div class="book-card__content">
+                           <h3 class="book-card__title">Nuevo Libro</h3>
+
+                           <p class="book-card__pricing">
+                              <ins class="book-card__price book-card__price--current">$7.999</ins>
+                              <del class="book-card__price book-card__price--old">$14.999</del>
+                           </p>
+
+                           <p class="book-card__rating" aria-label="Calificación: 4.5 de 5 estrellas"><i
+                                 class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i></p>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide new-books__item">
+                     <article class="book-card">
+                        <figure class="book-card__figure">
+                           <img src="assets/img/book-7.png" alt="Portada del libro Nuevo Libro" class="book-card__image"
+                              loading="lazy" decoding="async">
+                        </figure>
+
+                        <div class="book-card__content">
+                           <h3 class="book-card__title">Nuevo Libro</h3>
+
+                           <p class="book-card__pricing">
+                              <ins class="book-card__price book-card__price--current">$7.999</ins>
+                              <del class="book-card__price book-card__price--old">$14.999</del>
+                           </p>
+
+                           <p class="book-card__rating" aria-label="Calificación: 4.5 de 5 estrellas"><i
+                                 class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i></p>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide new-books__item">
+                     <article class="book-card">
+                        <figure class="book-card__figure">
+                           <img src="assets/img/book-8.png" alt="Portada del libro Nuevo Libro" class="book-card__image"
+                              loading="lazy" decoding="async">
+                        </figure>
+
+                        <div class="book-card__content">
+                           <h3 class="book-card__title">Nuevo Libro</h3>
+
+                           <p class="book-card__pricing">
+                              <ins class="book-card__price book-card__price--current">$7.999</ins>
+                              <del class="book-card__price book-card__price--old">$14.999</del>
+                           </p>
+
+                           <p class="book-card__rating" aria-label="Calificación: 4.5 de 5 estrellas"><i
+                                 class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i></p>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide new-books__item">
+                     <article class="book-card">
+                        <figure class="book-card__figure">
+                           <img src="assets/img/book-9.png" alt="Portada del libro Nuevo Libro" class="book-card__image"
+                              loading="lazy" decoding="async">
+                        </figure>
+
+                        <div class="book-card__content">
+                           <h3 class="book-card__title">Nuevo Libro</h3>
+
+                           <p class="book-card__pricing">
+                              <ins class="book-card__price book-card__price--current">$7.999</ins>
+                              <del class="book-card__price book-card__price--old">$14.999</del>
+                           </p>
+
+                           <p class="book-card__rating" aria-label="Calificación: 4.5 de 5 estrellas"><i
+                                 class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i></p>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide new-books__item">
+                     <article class="book-card">
+                        <figure class="book-card__figure">
+                           <img src="assets/img/book-10.png" alt="Portada del libro Nuevo Libro"
+                              class="book-card__image" loading="lazy" decoding="async">
+                        </figure>
+
+                        <div class="book-card__content">
+                           <h3 class="book-card__title">Nuevo Libro</h3>
+
+                           <p class="book-card__pricing">
+                              <ins class="book-card__price book-card__price--current">$7.999</ins>
+                              <del class="book-card__price book-card__price--old">$14.999</del>
+                           </p>
+
+                           <p class="book-card__rating" aria-label="Calificación: 4.5 de 5 estrellas"><i
+                                 class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i></p>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide new-books__item">
+                     <article class="book-card">
+                        <figure class="book-card__figure">
+                           <img src="assets/img/book-1.png" alt="Portada del libro Nuevo Libro" class="book-card__image"
+                              loading="lazy" decoding="async">
+                        </figure>
+
+                        <div class="book-card__content">
+                           <h3 class="book-card__title">Nuevo Libro</h3>
+
+                           <p class="book-card__pricing">
+                              <ins class="book-card__price book-card__price--current">$7.999</ins>
+                              <del class="book-card__price book-card__price--old">$14.999</del>
+                           </p>
+
+                           <p class="book-card__rating" aria-label="Calificación: 4.5 de 5 estrellas"><i
+                                 class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i></p>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide new-books__item">
+                     <article class="book-card">
+                        <figure class="book-card__figure">
+                           <img src="assets/img/book-2.png" alt="Portada del libro Nuevo Libro" class="book-card__image"
+                              loading="lazy" decoding="async">
+                        </figure>
+
+                        <div class="book-card__content">
+                           <h3 class="book-card__title">Nuevo Libro</h3>
+
+                           <p class="book-card__pricing">
+                              <ins class="book-card__price book-card__price--current">$7.999</ins>
+                              <del class="book-card__price book-card__price--old">$14.999</del>
+                           </p>
+
+                           <p class="book-card__rating" aria-label="Calificación: 4.5 de 5 estrellas"><i
+                                 class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i></p>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide new-books__item">
+                     <article class="book-card">
+                        <figure class="book-card__figure">
+                           <img src="assets/img/book-3.png" alt="Portada del libro Nuevo Libro" class="book-card__image"
+                              loading="lazy" decoding="async">
+                        </figure>
+
+                        <div class="book-card__content">
+                           <h3 class="book-card__title">Nuevo Libro</h3>
+
+                           <p class="book-card__pricing">
+                              <ins class="book-card__price book-card__price--current">$7.999</ins>
+                              <del class="book-card__price book-card__price--old">$14.999</del>
+                           </p>
+
+                           <p class="book-card__rating" aria-label="Calificación: 4.5 de 5 estrellas"><i
+                                 class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i></p>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide new-books__item">
+                     <article class="book-card">
+                        <figure class="book-card__figure">
+                           <img src="assets/img/book-4.png" alt="Portada del libro Nuevo Libro" class="book-card__image"
+                              loading="lazy" decoding="async">
+                        </figure>
+
+                        <div class="book-card__content">
+                           <h3 class="book-card__title">Nuevo Libro</h3>
+
+                           <p class="book-card__pricing">
+                              <ins class="book-card__price book-card__price--current">$7.999</ins>
+                              <del class="book-card__price book-card__price--old">$14.999</del>
+                           </p>
+
+                           <p class="book-card__rating" aria-label="Calificación: 4.5 de 5 estrellas"><i
+                                 class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i></p>
+                        </div>
+                     </article>
+                  </li>
+                  <!-- Slide -->
+                  <li class="swiper-slide new-books__item">
+                     <article class="book-card">
+                        <figure class="book-card__figure">
+                           <img src="assets/img/book-5.png" alt="Portada del libro Nuevo Libro" class="book-card__image"
+                              loading="lazy" decoding="async">
+                        </figure>
+
+                        <div class="book-card__content">
+                           <h3 class="book-card__title">Nuevo Libro</h3>
+
+                           <p class="book-card__pricing">
+                              <ins class="book-card__price book-card__price--current">$7.999</ins>
+                              <del class="book-card__price book-card__price--old">$14.999</del>
+                           </p>
+
+                           <p class="book-card__rating" aria-label="Calificación: 4.5 de 5 estrellas"><i
+                                 class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i
+                                 class="ri-star-fill"></i><i class="ri-star-half-fill"></i></p>
+                        </div>
+                     </article>
+                  </li>
+               </ul>
+            </div>
+         </div>
+      </section>
+
+      <!--=============== JOIN ===============-->
+      <section class="join section" id="join" aria-labelledby="join-title">
+         <div class="join__container container">
+            <div class="join__content">
+               <h2 id="join-title" class="join__title">
+                  Únete a Nuestra Comunidad Lectora <br>
+                  y Recibe Novedades
+               </h2>
+
+               <form class="join__form" action="#" method="post" novalidate>
+                  <label for="email" class="sr-only">
+                     Ingresa tu correo electrónico
+                  </label>
+
+                  <input type="email" id="email" name="email" class="join__input" placeholder="Tu correo electrónico"
+                     required autocomplete="email">
+
+                  <button type="submit" class="button join__button">
+                     Suscribirme
+                  </button>
+               </form>
+            </div>
+         </div>
+      </section>
+
+      <!--=============== TESTIMONIAL ===============-->
+      <section class="testimonials section" id="testimonials" aria-labelledby="testimonials-title">
+         <div class="container">
+            <header class="section__header">
+               <h2 id="testimonials-title" class="section__title">
+                  Lo Que Dicen Nuestros Lectores
+               </h2>
+            </header>
+
+            <div class="testimonials__container">
+               <div class="swiper testimonials__slider" aria-roledescription="carousel"
+                  aria-label="Carrusel de testimonios">
+                  <ul class="swiper-wrapper testimonials__list">
+                     <!-- Testimonial 1 -->
+                     <li class="swiper-slide testimonials__item">
+                        <article class="testimonial-card">
+
+                           <figure class="testimonial-card__figure">
+                              <img src="assets/img/testimonial-perfil-1.png" alt="Foto de María González"
+                                 class="testimonial-card__image" loading="lazy" decoding="async" width="120"
+                                 height="120">
+                           </figure>
+
+                           <div class="testimonial-card__content">
+                              <h3 class="testimonial-card__name">
+                                 María González
+                              </h3>
+
+                              <blockquote class="testimonial-card__quote">
+                                 <p>
+                                    "Me encanta esta tienda. Siempre encuentro libros increíbles y las promociones son
+                                    excelentes."
+                                 </p>
+                              </blockquote>
+
+                              <p class="testimonial-card__rating" aria-label="Calificación: 5 de 5 estrellas">
+                                 ★★★★★
+                              </p>
+
+                           </div>
+                        </article>
+                     </li>
+                     <!-- Testimonial 2 -->
+                     <li class="swiper-slide testimonials__item">
+                        <article class="testimonial-card">
+
+                           <figure class="testimonial-card__figure">
+                              <img src="assets/img/testimonial-perfil-2.png" alt="Foto de Carlos Ramírez"
+                                 class="testimonial-card__image" loading="lazy" decoding="async" width="120"
+                                 height="120">
+                           </figure>
+
+                           <div class="testimonial-card__content">
+                              <h3 class="testimonial-card__name">
+                                 Carlos Ramírez
+                              </h3>
+
+                              <blockquote class="testimonial-card__quote">
+                                 <p>
+                                    "La experiencia de compra es rápida y sencilla.
+                                    Además, siempre encuentro promociones que valen la pena."
+                                 </p>
+                              </blockquote>
+
+                              <p class="testimonial-card__rating" aria-label="Calificación: 4.5 de 5 estrellas">
+                                 ★★★★☆
+
+                              </p>
+                           </div>
+                        </article>
+                     </li>
+                     <!-- Testimonial 3 -->
+                     <li class="swiper-slide testimonials__item">
+                        <article class="testimonial-card">
+
+                           <figure class="testimonial-card__figure">
+                              <img src="assets/img/testimonial-perfil-3.png" alt="Foto de Laura Martínez"
+                                 class="testimonial-card__image" loading="lazy" decoding="async" width="120"
+                                 height="120">
+                           </figure>
+
+                           <div class="testimonial-card__content">
+
+                              <h3 class="testimonial-card__name">
+                                 Laura Martínez
+                              </h3>
+
+                              <blockquote class="testimonial-card__quote">
+                                 <p>
+                                    "Desde que descubrí esta tienda he vuelto a leer todos los días.
+                                    La variedad de libros y las recomendaciones son increíbles."
+                                 </p>
+                              </blockquote>
+
+                              <p class="testimonial-card__rating" aria-label="Calificación: 5 de 5 estrellas">
+                                 ★★★★★
+                              </p>
+
+                           </div>
+                        </article>
+                     </li>
+                     <!-- Testimonial 4 -->
+                     <li class="swiper-slide testimonials__item">
+                        <article class="testimonial-card">
+
+                           <figure class="testimonial-card__figure">
+                              <img src="assets/img/testimonial-perfil-4.png" alt="Foto de Andrés López"
+                                 class="testimonial-card__image" loading="lazy" decoding="async" width="120"
+                                 height="120">
+                           </figure>
+
+                           <div class="testimonial-card__content">
+
+                              <h3 class="testimonial-card__name">
+                                 Andrés López
+                              </h3>
+
+                              <blockquote class="testimonial-card__quote">
+                                 <p>
+                                    "Me encanta la comunidad lectora que han creado.
+                                    Siempre recibo novedades interesantes y recomendaciones personalizadas."
+                                 </p>
+                              </blockquote>
+
+                              <p class="testimonial-card__rating" aria-label="Calificación: 5 de 5 estrellas">
+                                 ★★★★★
+                              </p>
+
+                           </div>
+                        </article>
+                     </li>
+                  </ul>
+               </div>
+            </div>
+         </div>
+      </section>
+   </main>
+
+   <!--=============== FOOTER ===============-->
+   <footer class="footer" role="contentinfo">
+      <div class="footer__container container">
+
+         <div class="footer__content">
+
+            <!-- Brand -->
+            <div class="footer__brand">
+               <a href="/" class="nav__logo footer__logo">
+                  <i class="ri-book-3-line"></i>
+                  E-Book
+               </a>
+
+               <p class="footer__description">
+                  Encuentra, descubre y disfruta <br>
+                  los mejores eBooks de <br>
+                  tus autores favoritos.
+               </p>
+            </div>
+
+            <!-- About -->
+            <div class="footer__section">
+               <h3 class="footer__title">Sobre Nosotros</h3>
+               <ul class="footer__links">
+                  <li><a href="#" class="footer__link">Premios</a></li>
+                  <li><a href="#" class="footer__link">Preguntas Frecuentes</a></li>
+                  <li><a href="#" class="footer__link">Política de Privacidad</a></li>
+                  <li><a href="#" class="footer__link">Términos y Condiciones</a></li>
+               </ul>
+            </div>
+
+            <!-- Company -->
+            <div class="footer__section">
+               <h3 class="footer__title">Empresa</h3>
+               <ul class="footer__links">
+                  <li><a href="#" class="footer__link">Blog</a></li>
+                  <li><a href="#" class="footer__link">Comunidad</a></li>
+                  <li><a href="#" class="footer__link">Nuestro Equipo</a></li>
+                  <li><a href="#" class="footer__link">Centro de Ayuda</a></li>
+               </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer__section">
+               <h3 class="footer__title">Contacto</h3>
+               <address class="footer__contact">
+                  Av. Hacienda <br>
+                  Lima 4321, Perú <br><br>
+
+                  <a href="mailto:e.book@email.com">e.book@email.com</a><br>
+                  <a href="tel:+570987654321">Tel: +57 0987 654 321</a>
+               </address>
+            </div>
+
+            <!-- Social -->
+            <div class="footer__section">
+               <h3 class="footer__title">Social</h3>
+               <div class="footer__social">
+                  <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                     <i class="ri-facebook-fill"></i>
+                  </a>
+
+                  <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                     <i class="ri-instagram-line"></i>
+                  </a>
+
+                  <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                     <i class="ri-twitter-x-line"></i>
+                  </a>
+               </div>
+            </div>
+
+         </div>
+
+         <!-- Copyright -->
+         <div class="footer__copy">
+
+            <p>&copy; <span id="year"></span> JYepesDev. All rights reserved.</p>
+
+            <p>
+               Conceptual design by
+               <a href="https://www.youtube.com/c/Bedimcode" target="_blank" rel="noopener noreferrer">
+                  Bedimcode
+               </a>
+            </p>
+
+            <p>
+               <a href="https://github.com/jcyepesdev/landing-bakery-website.git" target="_blank"
+                  rel="noopener noreferrer" aria-label="Ver código fuente en GitHub">
+                  <i class="ri-github-fill"></i> Source code
+               </a>
+            </p>
+
+         </div>
+
+      </div>
+   </footer>
+
+   <!-- Scroll Up -->
+   <a href="#" class="scrollup" id="scroll-up" aria-label="Scroll to top">
+      <i class="ri-arrow-up-line" aria-hidden="true"></i>
+   </a>
+   <!--=============== SCROLLREVEAL ===============-->
+   <script src="assets/js/scrollreveal.min.js"></script>
+   <!--=============== SWIPER JS ===============-->
+   <script src="assets/js/swiper-bundle.min.js"></script>
+   <!--=============== MAIN JS ===============-->
+   <script type="module" src="assets/js/main.js"></script>
+</body>
+
+</html>
